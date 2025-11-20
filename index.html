@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Level 1 Animes - Sua plataforma definitiva de streaming de animes com recomendações por IA." />
+    <meta name="theme-color" content="#0f172a" />
+    <title>Level 1 Animes</title>
+    
+    <!-- Favicon usando Emoji para economizar requisições -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>📺</text></svg>">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              brand: {
+                900: '#0f172a', // Slate 900
+                800: '#1e293b', // Slate 800
+                accent: '#8b5cf6', // Violet 500
+                highlight: '#38bdf8', // Sky 400
+              }
+            },
+            fontFamily: {
+              sans: ['Inter', 'sans-serif'],
+            },
+            animation: {
+              'fade-in-up': 'fadeInUp 0.5s ease-out',
+            },
+            keyframes: {
+              fadeInUp: {
+                '0%': { opacity: '0', transform: 'translateY(20px)' },
+                '100%': { opacity: '1', transform: 'translateY(0)' },
+              }
+            }
+          }
+        }
+      }
+    </script>
+    <style>
+      body {
+        background-color: #0f172a;
+        color: #f8fafc;
+      }
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: #0f172a;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #334155;
+        border-radius: 4px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: #475569;
+      }
+    </style>
+    
+    <!-- Polyfill para ambiente estático (InfinityFree) -->
+    <script>
+      // EVITA CRASH EM HOSPEDAGEM ESTÁTICA
+      // Se process não existir (navegador), cria um objeto vazio ou com a chave
+      if (typeof process === 'undefined') {
+        window.process = {
+          env: {
+            // ATENÇÃO: Em produção real, use um bundler (Vite/Webpack).
+            // Para InfinityFree (estático), você pode inserir a chave aqui se seguro,
+            // ou deixar vazio e configurar no código JS.
+            API_KEY: '' 
+          }
+        };
+      }
+    </script>
+
+    <script type="importmap">
+    {
+      "imports": {
+        "react": "https://aistudiocdn.com/react@^19.2.0",
+        "react-dom/client": "https://aistudiocdn.com/react-dom@^19.2.0/client",
+        "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+        "react/": "https://aistudiocdn.com/react@^19.2.0/",
+        "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+        "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+        "hls.js": "https://cdn.jsdelivr.net/npm/hls.js@latest/dist/hls.mjs"
+      }
+    }
+    </script>
+  <link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="./index.tsx"></script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
